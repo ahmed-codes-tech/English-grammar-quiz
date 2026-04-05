@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>English Master Quiz | Ahmed's Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 10% 30%, rgba(0, 20, 30, 0.9), rgba(0, 0, 0, 0.98));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        /* responsive container */
+        .page-container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            border-radius: 2rem;
+            transition: all 0.2s ease;
+        }
+
+        /* background images with better contrast for readability */
+        .main-bg {
+            background: linear-gradient(135deg, rgba(0,0,0,0.65), rgba(25,35,55,0.8)), url('https://images.pexels.com/photos/210661/pexels-photo-210661.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .topic-bg {
+            background: linear-gradient(125deg, rgba(10,25,45,0.85), rgba(0,0,0,0.8)), url('https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            border-radius: 2rem;
+        }
+
+        .quiz-bg {
+            background: linear-gradient(145deg, rgba(5,15,30,0.92), rgba(0,0,0,0.9)), url('https://images.pexels.com/photos/262508/pexels-photo-262508.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            border-radius: 2rem;
+        }
+
+        .glass-card {
+            background: rgba(15, 25, 45, 0.7);
+            backdrop-filter: blur(14px);
+            border-radius: 1.8rem;
+            border: 1px solid rgba(255,215,150,0.3);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+            transition: transform 0.2s;
+        }
+
+        .btn-glow {
+            background: linear-gradient(95deg, #ffa042, #ff571a);
+            border: none;
+            color: white;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            transition: 0.2s;
+            box-shadow: 0 6px 18px rgba(255,80,30,0.4);
+            cursor: pointer;
+        }
+
+        .btn-glow:hover {
+            transform: scale(1.02);
+            background: linear-gradient(95deg, #ffb35c, #ff6e32);
+        }
+
+        .topic-btn {
+            background: rgba(255,245,220,0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,200,100,0.6);
+            transition: all 0.2s;
+            font-weight: 600;
+            color: #fff3e0;
+        }
+
+        .topic-btn:hover {
+            background: #ff8c42dd;
+            transform: translateY(-3px);
+            border-color: #ffdd99;
+        }
+
+        .question-card {
+            background: rgba(8, 18, 32, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid #ffaa55;
+        }
+
+        .option-item {
+            background: rgba(255,255,245,0.1);
+            border-radius: 2rem;
+            padding: 0.8rem 1.2rem;
+            margin: 0.6rem 0;
+            cursor: pointer;
+            transition: 0.1s linear;
+            border: 1px solid rgba(255,200,100,0.4);
+            color: #fef9e6;
+            font-weight: 500;
+        }
+
+        .option-item:hover {
+            background: #ff9a48aa;
+            transform: scale(0.99);
+        }
+
+        .feedback {
+            border-radius: 1.2rem;
+            margin-top: 0.8rem;
+            padding: 0.7rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .correct-feedback {
+            background: #1a6e3cee;
+            border-left: 6px solid #b5ffc8;
+            color: #e2ffec;
+        }
+
+        .wrong-feedback {
+            background: #aa2e3cee;
+            border-left: 6px solid #ffb3a8;
+            color: #ffe1dd;
+        }
+
+        .score-board {
+            position: sticky;
+            top: 0.5rem;
+            background: #000000bb;
+            backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            padding: 0.4rem 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            z-index: 10;
+            color: #ffdd99;
+            font-size: 1rem;
+        }
+
+        .modal-result {
+            background: rgba(0,0,0,0.94);
+            backdrop-filter: blur(24px);
+            border-radius: 2rem;
+            max-width: 500px;
+            width: 90%;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: 1px solid #ffbc6e;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.6);
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(30px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .fade-slide {
+            animation: fadeSlide 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .grid-topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+        }
+
+        /* improved readability */
+        h1, h2, h3, p, span, div {
+            color-scheme: dark;
+        }
+
+        .text-glow {
+            text-shadow: 1px 1px 6px rgba(0,0,0,0.6);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* mobile optimizations */
+        @media (max-width: 680px) {
+            body {
+                padding: 0.7rem;
+            }
+            .glass-card {
+                padding: 1.2rem !important;
+            }
+            .question-card {
+                padding: 1rem;
+            }
+            .option-item {
+                padding: 0.7rem 1rem;
+                font-size: 0.9rem;
+            }
+            .btn-glow {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+            h1 {
+                font-size: 2.2rem !important;
+            }
+            .score-board {
+                font-size: 0.85rem;
+            }
+            .grid-topics {
+                gap: 0.9rem;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grid-topics {
+                grid-template-columns: 1fr;
+            }
+            .modal-result {
+                padding: 1.5rem;
+                width: 92%;
+            }
+        }
+
+        /* extra contrast for readability */
+        .question-card h3 {
+            color: #ffecb3;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .score-board span {
+            color: #ffcf8a;
+        }
+        .feedback {
+            word-break: break-word;
+        }
+    </style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+    // ----------------------------- QUESTION BANK (15 questions per topic) ---------------------------------
+    const topics = {
+        tenses: {
+            name: "Tenses",
+            questions: [
+                { text: "She _____ to the store every Sunday.", options: ["go", "goes", "going", "went"], correct: "goes", points: 2 },
+                { text: "They _____ dinner when I arrived.", options: ["had", "were having", "have", "are having"], correct: "were having", points: 2 },
+                { text: "By next year, I _____ my degree.", options: ["complete", "will complete", "will have completed", "completed"], correct: "will have completed", points: 2 },
+                { text: "He _____ the report yesterday.", options: ["submits", "submitted", "has submitted", "submit"], correct: "submitted", points: 2 },
+                { text: "I _____ never _____ to Paris.", options: ["have/been", "has/been", "had/been", "will/be"], correct: "have/been", points: 2 },
+                { text: "While I _____ TV, the phone rang.", options: ["watch", "watched", "was watching", "have watched"], correct: "was watching", points: 2 },
+                { text: "They _____ the project by Friday.", options: ["will finish", "finish", "are finishing", "finished"], correct: "will finish", points: 2 },
+                { text: "She _____ in London since 2010.", options: ["lives", "lived", "has lived", "is living"], correct: "has lived", points: 2 },
+                { text: "We _____ each other for a long time.", options: ["know", "knew", "have known", "are knowing"], correct: "have known", points: 2 },
+                { text: "The train _____ before we reached the station.", options: ["left", "had left", "has left", "was leaving"], correct: "had left", points: 2 },
+                { text: "I think it _____ tomorrow.", options: ["rains", "will rain", "is raining", "rain"], correct: "will rain", points: 2 },
+                { text: "She _____ a beautiful song right now.", options: ["sings", "sing", "is singing", "singing"], correct: "is singing", points: 2 },
+                { text: "We _____ tennis every weekend.", options: ["play", "plays", "playing", "played"], correct: "play", points: 2 },
+                { text: "He _____ his homework when I called him.", options: ["does", "did", "was doing", "has done"], correct: "was doing", points: 2 },
+                { text: "They _____ the match next Monday.", options: ["win", "will win", "are winning", "won"], correct: "will win", points: 2 }
+            ]
+        },
+        articles: {
+            name: "Articles",
+            questions: [
+                { text: "He is _____ honest man.", options: ["a", "an", "the", "none"], correct: "an", points: 2 },
+                { text: "She went to _____ school to meet principal.", options: ["a", "an", "the", "none"], correct: "the", points: 2 },
+                { text: "I have _____ idea.", options: ["a", "an", "the", "none"], correct: "an", points: 2 },
+                { text: "_____ Sun rises in east.", options: ["A", "An", "The", "None"], correct: "The", points: 2 },
+                { text: "She is _____ best student in class.", options: ["a", "an", "the", "none"], correct: "the", points: 2 },
+                { text: "I want _____ apple.", options: ["a", "an", "the", "none"], correct: "an", points: 2 },
+                { text: "He plays _____ guitar very well.", options: ["a", "an", "the", "none"], correct: "the", points: 2 },
+                { text: "We went to _____ interesting museum.", options: ["a", "an", "the", "none"], correct: "an", points: 2 },
+                { text: "_____ Nile is longest river.", options: ["A", "An", "The", "None"], correct: "The", points: 2 },
+                { text: "She needs _____ umbrella.", options: ["a", "an", "the", "none"], correct: "an", points: 2 },
+                { text: "My mother is _____ teacher.", options: ["a", "an", "the", "none"], correct: "a", points: 2 },
+                { text: "Let's go to _____ park near our house.", options: ["a", "an", "the", "none"], correct: "the", points: 2 },
+                { text: "I saw _____ eagle flying high.", options: ["a", "an", "the", "none"], correct: "an", points: 2 },
+                { text: "_____ honesty is best policy.", options: ["A", "An", "The", "None"], correct: "The", points: 2 },
+                { text: "He bought _____ new car yesterday.", options: ["a", "an", "the", "none"], correct: "a", points: 2 }
+            ]
+        },
+        modalVerbs: {
+            name: "Modal Verbs",
+            questions: [
+                { text: "You _____ smoke here; it's prohibited.", options: ["mustn't", "may not", "needn't", "couldn't"], correct: "mustn't", points: 2 },
+                { text: "She _____ speak three languages fluently.", options: ["can", "must", "should", "would"], correct: "can", points: 2 },
+                { text: "_____ you help me with this bag?", options: ["Must", "Should", "Could", "Need"], correct: "Could", points: 2 },
+                { text: "They _____ arrive by now; it's late.", options: ["must", "can", "might", "should"], correct: "should", points: 2 },
+                { text: "You _____ see a doctor if you feel sick.", options: ["should", "could", "mustn't", "might"], correct: "should", points: 2 },
+                { text: "I _____ finish the work yesterday because I was busy.", options: ["couldn't", "cannot", "mustn't", "shouldn't"], correct: "couldn't", points: 2 },
+                { text: "_____ I use your phone, please?", options: ["May", "Must", "Should", "Need"], correct: "May", points: 2 },
+                { text: "He _____ be at home; lights are off.", options: ["can't", "mustn't", "mightn't", "shouldn't"], correct: "can't", points: 2 },
+                { text: "We _____ respect our elders.", options: ["should", "could", "might", "would"], correct: "should", points: 2 },
+                { text: "She _____ be very tired after the journey.", options: ["must", "can", "will", "dare"], correct: "must", points: 2 },
+                { text: "You _____ park here; it's reserved.", options: ["mustn't", "needn't", "may not", "couldn't"], correct: "mustn't", points: 2 },
+                { text: "I _____ like to visit Japan someday.", options: ["would", "should", "must", "can"], correct: "would", points: 2 },
+                { text: "_____ you mind closing the door?", options: ["Would", "Should", "Must", "Could"], correct: "Would", points: 2 },
+                { text: "You _____ work hard to succeed.", options: ["must", "can", "may", "will"], correct: "must", points: 2 },
+                { text: "He _____ have taken the wrong turn.", options: ["might", "should", "mustn't", "would"], correct: "might", points: 2 }
+            ]
+        },
+        voices: {
+            name: "Active/Passive Voice",
+            questions: [
+                { text: "The cake _____ by my grandmother.", options: ["bakes", "is baked", "baked", "was bake"], correct: "is baked", points: 2 },
+                { text: "They are building a new school. (Passive)", options: ["A new school is built", "A new school is being built", "A new school was built", "A new school builds"], correct: "A new school is being built", points: 2 },
+                { text: "The letter _____ yesterday.", options: ["sent", "was sent", "is sent", "has sent"], correct: "was sent", points: 2 },
+                { text: "Shakespeare wrote 'Hamlet'. (Passive)", options: ["Hamlet is written", "Hamlet was written by Shakespeare", "Hamlet written", "Hamlet has written"], correct: "Hamlet was written by Shakespeare", points: 2 },
+                { text: "The project will be finished by them. (Active)", options: ["They will finish the project", "They finish project", "They finished", "They are finishing"], correct: "They will finish the project", points: 2 },
+                { text: "A beautiful song _____ by her.", options: ["sings", "is sung", "sing", "was sing"], correct: "is sung", points: 2 },
+                { text: "The police caught the thief. (Passive)", options: ["The thief is caught", "The thief was caught", "The thief caught", "Thief caught"], correct: "The thief was caught", points: 2 },
+                { text: "The car _____ repaired right now.", options: ["is being", "was being", "has been", "be"], correct: "is being", points: 2 },
+                { text: "The homework _____ by the students everyday.", options: ["is done", "does", "is doing", "done"], correct: "is done", points: 2 },
+                { text: "The results _____ announced tomorrow.", options: ["will be", "are", "is", "was"], correct: "will be", points: 2 },
+                { text: "She has cooked dinner. (Passive)", options: ["Dinner has cooked", "Dinner is cooked", "Dinner has been cooked", "Dinner was cooked"], correct: "Dinner has been cooked", points: 2 },
+                { text: "The bridge _____ in 1990.", options: ["built", "was built", "is built", "has built"], correct: "was built", points: 2 },
+                { text: "They will deliver the parcel. (Passive)", options: ["The parcel will deliver", "The parcel will be delivered", "The parcel is delivered", "Parcel delivered"], correct: "The parcel will be delivered", points: 2 },
+                { text: "The teacher praised the student. (Passive)", options: ["The student praised", "The student was praised", "The student is praised", "Student praised"], correct: "The student was praised", points: 2 },
+                { text: "This problem _____ by experts.", options: ["solved", "is solved", "was solve", "has solved"], correct: "is solved", points: 2 }
+            ]
+        },
+        conditionals: {
+            name: "Conditional Tenses",
+            questions: [
+                { text: "If it _____, we will cancel the picnic.", options: ["rains", "rained", "has rained", "rain"], correct: "rains", points: 2 },
+                { text: "If I were rich, I _____ around the world.", options: ["travel", "would travel", "will travel", "traveled"], correct: "would travel", points: 2 },
+                { text: "If she had studied, she _____ the exam.", options: ["would pass", "will pass", "would have passed", "passed"], correct: "would have passed", points: 2 },
+                { text: "If you heat ice, it _____ .", options: ["melts", "melt", "would melt", "melted"], correct: "melts", points: 2 },
+                { text: "If I _____ you, I would accept the offer.", options: ["was", "were", "am", "are"], correct: "were", points: 2 },
+                { text: "If we leave now, we _____ catch the train.", options: ["will", "would", "could have", "might have"], correct: "will", points: 2 },
+                { text: "If they _____ earlier, they wouldn't have missed the flight.", options: ["arrived", "had arrived", "arrive", "have arrived"], correct: "had arrived", points: 2 },
+                { text: "If it rains, the ground _____ wet.", options: ["gets", "got", "would get", "will get"], correct: "gets", points: 2 },
+                { text: "If I had known, I _____ you.", options: ["would help", "will help", "would have helped", "helped"], correct: "would have helped", points: 2 },
+                { text: "If she calls me, I _____ happy.", options: ["am", "will be", "would be", "was"], correct: "will be", points: 2 },
+                { text: "If we _____ the lottery, we would buy a house.", options: ["win", "won", "had won", "have won"], correct: "won", points: 2 },
+                { text: "You would feel better if you _____ some rest.", options: ["take", "took", "had taken", "have taken"], correct: "took", points: 2 },
+                { text: "If I _____ time, I will visit you.", options: ["have", "had", "would have", "has"], correct: "have", points: 2 },
+                { text: "If he had asked, she _____ him.", options: ["would help", "would have helped", "will help", "helps"], correct: "would have helped", points: 2 },
+                { text: "If they practice daily, they _____ the match.", options: ["win", "will win", "would win", "won"], correct: "will win", points: 2 }
+            ]
+        }
+    };
+
+    let currentState = {
+        page: 'main',    
+        selectedTopic: null,
+        currentQuestionIndex: 0,
+        userAnswers: [],   
+        quizQuestions: [],
+        totalPoints: 0,
+        quizFinished: false
+    };
+
+    const app = document.getElementById('app');
+
+    function render() {
+        if (currentState.page === 'main') renderMainPage();
+        else if (currentState.page === 'topics') renderTopicsPage();
+        else if (currentState.page === 'quiz') renderQuizPage();
+    }
+
+    function renderMainPage() {
+        app.innerHTML = `
+            <div class="page-container main-bg" style="padding: 1.8rem; min-height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <div class="glass-card" style="max-width: 750px; width:100%; text-align: center; padding: 2.5rem 1.5rem;">
+                    <h1 style="font-size: 2.8rem; background: linear-gradient(135deg,#FFE6B0,#FFB347); -webkit-background-clip: text; background-clip: text; color: transparent;">📖 Quiz from Ahmed</h1>
+                    <p style="color:#f5e6d3; margin:1rem 0 2rem; font-size:1.1rem;">Master Tenses, Articles, Modals, Voices & Conditionals</p>
+                    <button id="startQuizBtn" class="btn-glow" style="padding: 14px 35px; border-radius: 60px; font-size: 1.2rem; font-weight:bold;">✨ Start Quiz ✨</button>
+                    <div style="margin-top: 2rem; font-size:0.85rem; opacity:0.8;">15 questions per topic • 2 points each • Instant feedback</div>
+                </div>
+            </div>
+        `;
+        document.getElementById('startQuizBtn')?.addEventListener('click', () => {
+            currentState.page = 'topics';
+            currentState.selectedTopic = null;
+            render();
+        });
+    }
+
+    function renderTopicsPage() {
+        const topicList = Object.keys(topics).map(key => ({ id: key, name: topics[key].name }));
+        app.innerHTML = `
+            <div class="page-container topic-bg" style="padding: 1.8rem;">
+                <div class="glass-card" style="padding: 1.8rem;">
+                    <h2 style="font-size: 1.9rem; text-align:center; margin-bottom: 0.5rem; color:#ffeaC5;">🎯 Choose a Topic</h2>
+                    <p style="text-align:center; margin-bottom: 1.8rem; color:#e0cfb0;">Select any category to begin</p>
+                    <div class="grid-topics">
+                        ${topicList.map(topic => `
+                            <button data-topic="${topic.id}" class="topic-btn" style="padding: 0.9rem; border-radius: 1.8rem; font-size: 1.1rem; cursor: pointer;">
+                                📘 ${topic.name}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div style="display: flex; justify-content: center; margin-top: 2rem;">
+                        <button id="backMainBtn" style="background: rgba(0,0,0,0.5); border: 1px solid #ffb86b; padding: 8px 28px; border-radius: 40px; color: #ffd7a5;">← Back to Main</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.querySelectorAll('.topic-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const topicId = btn.dataset.topic;
+                currentState.selectedTopic = topicId;
+                currentState.currentQuestionIndex = 0;
+                currentState.userAnswers = [];
+                currentState.totalPoints = 0;
+                currentState.quizFinished = false;
+                currentState.quizQuestions = [...topics[topicId].questions];
+                currentState.page = 'quiz';
+                render();
+            });
+        });
+        document.getElementById('backMainBtn')?.addEventListener('click', () => {
+            currentState.page = 'main';
+            render();
+        });
+    }
+
+    // helper: change topic button from quiz page
+    function switchToTopicSelection() {
+        if(confirm("Switch to another topic? Your current quiz progress will be lost.")) {
+            currentState.page = 'topics';
+            currentState.selectedTopic = null;
+            currentState.userAnswers = [];
+            render();
+        }
+    }
+
+    function renderQuizPage() {
+        const questions = currentState.quizQuestions;
+        const idx = currentState.currentQuestionIndex;
+        const isFinished = currentState.currentQuestionIndex >= questions.length;
+        if (isFinished && !currentState.quizFinished) {
+            currentState.quizFinished = true;
+            showResultModal();
+            return;
+        }
+        if (isFinished) return;
+
+        const q = questions[idx];
+        const existing = currentState.userAnswers[idx];
+        const selectedAnswer = existing ? existing.selected : null;
+        const feedback = existing ? existing.feedbackHtml : null;
+
+        let totalScoreSoFar = currentState.userAnswers.reduce((sum, ans) => sum + (ans.pointsEarned || 0), 0);
+        const totalPossible = questions.length * 2;
+
+        app.innerHTML = `
+            <div class="page-container quiz-bg" style="padding: 1rem;">
+                <div class="score-board" style="display: inline-flex; width: auto; margin-bottom: 0.8rem;">⭐ Score: ${totalScoreSoFar} / ${totalPossible}</div>
+                <div class="glass-card" style="padding: 1.2rem 1rem;">
+                    <div style="display: flex; justify-content: space-between; flex-wrap:wrap; margin-bottom: 0.8rem; gap:8px;">
+                        <span style="background:#000000aa; color: #ffff; padding: 4px 12px; border-radius: 30px; font-size:0.85rem;">📚 ${topics[currentState.selectedTopic].name}</span>
+                        <span style="background:#000000aa; padding: 4px 12px; color: #ffff; border-radius: 30px; font-size:0.85rem;">❓ ${idx+1}/${questions.length}</span>
+                    </div>
+                    <div class="question-card">
+                        <h3 style="margin-bottom: 1rem; font-size:1.2rem;">📌 ${q.text}</h3>
+                        <div id="optionsContainer">
+                            ${q.options.map(opt => `
+                                <div class="option-item" data-opt="${opt}">
+                                    <span>${opt}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        ${feedback ? `<div class="feedback ${existing.isCorrect ? 'correct-feedback' : 'wrong-feedback'}">${feedback}</div>` : ''}
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 1rem; flex-wrap: wrap; gap: 10px;">
+                        <button id="prevBtnQuiz" class="btn-glow" style="padding: 8px 18px; border-radius: 40px; background:#3a5a78;" ${idx===0 ? 'disabled style="opacity:0.5"' : ''}>◀ Previous</button>
+                        <button id="nextBtnQuiz" class="btn-glow" style="padding: 8px 28px; border-radius: 40px;">${idx+1 === questions.length ? 'Finish Quiz' : 'Next ▶'}</button>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                        <button id="resetTopicBtn" style="background: #2c3e55; border: none; border-radius: 40px; padding: 7px 18px; color:#ffe0b5;">↺ Reset Topic</button>
+                        <button id="changeTopicBtn" style="background: #4a2f2faa; border: 1px solid #ffaa66; border-radius: 40px; padding: 7px 18px; color:#ffe0b5;">📂 Change Topic</button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // attach option listeners
+        document.querySelectorAll('.option-item').forEach(el => {
+            el.addEventListener('click', () => {
+                if (currentState.userAnswers[idx]) return;
+                const chosen = el.dataset.opt;
+                const isCorrect = (chosen === q.correct);
+                const pointsEarned = isCorrect ? 2 : 0;
+                const feedbackHtml = isCorrect ? `✅ Correct! +2 points` : `❌ Wrong! Correct answer: "${q.correct}". +0 points`;
+                currentState.userAnswers[idx] = {
+                    selected: chosen,
+                    isCorrect: isCorrect,
+                    correctAnswer: q.correct,
+                    pointsEarned: pointsEarned,
+                    feedbackHtml: feedbackHtml
+                };
+                render();
+            });
+        });
+
+        document.getElementById('prevBtnQuiz')?.addEventListener('click', () => {
+            if (idx > 0) {
+                currentState.currentQuestionIndex--;
+                render();
+            }
+        });
+        document.getElementById('nextBtnQuiz')?.addEventListener('click', () => {
+            if (!currentState.userAnswers[idx]) {
+                alert("⚠️ Please select an answer before proceeding!");
+                return;
+            }
+            if (idx + 1 === questions.length) {
+                currentState.currentQuestionIndex = questions.length;
+                render();
+            } else {
+                currentState.currentQuestionIndex++;
+                render();
+            }
+        });
+        document.getElementById('resetTopicBtn')?.addEventListener('click', () => {
+            if(confirm("Reset current topic? All answers will be cleared.")){
+                currentState.currentQuestionIndex = 0;
+                currentState.userAnswers = [];
+                render();
+            }
+        });
+        document.getElementById('changeTopicBtn')?.addEventListener('click', () => {
+            switchToTopicSelection();
+        });
+    }
+
+    function showResultModal() {
+        const totalEarned = currentState.userAnswers.reduce((sum, ans) => sum + (ans.pointsEarned || 0), 0);
+        const totalPossible = currentState.quizQuestions.length * 2;
+        const percentage = Math.round((totalEarned / totalPossible) * 100);
+        let gradeMsg = percentage >= 80 ? "🏆 Excellent!" : (percentage >= 60 ? "👍 Good job!" : "📚 Keep practicing!");
+        const modalDiv = document.createElement('div');
+        modalDiv.style.position = 'fixed';
+        modalDiv.style.top = '0'; modalDiv.style.left = '0';
+        modalDiv.style.width = '100%'; modalDiv.style.height = '100%';
+        modalDiv.style.backgroundColor = 'rgba(0,0,0,0.88)';
+        modalDiv.style.display = 'flex';
+        modalDiv.style.alignItems = 'center';
+        modalDiv.style.justifyContent = 'center';
+        modalDiv.style.zIndex = '2000';
+        modalDiv.style.padding = '1rem';
+        modalDiv.innerHTML = `
+            <div class="modal-result fade-slide">
+                <h2 style="color:#ffbc6e;">📊 Quiz Completed</h2>
+                <p style="font-size: 1.8rem; color: #fff; margin:1rem 0; font-weight:bold;">${totalEarned} / ${totalPossible}</p>
+                <p style="font-size:1rem; color: #ffff;">Score: ${percentage}% — ${gradeMsg}</p>
+                <div style="margin: 1rem 0 0.5rem;">✨ Topic: ${topics[currentState.selectedTopic].name}</div>
+                <button id="closeModalRetry" class="btn-glow" style="padding:12px 28px; border-radius:40px; margin-top: 1rem;">🔄 Try Another Topic</button>
+                <button id="modalBackMain" style="background: none; border:1px solid #ffb45e; border-radius:40px; padding:10px 24px; margin-top: 14px; color:#ffdbb5;">🏠 Main Menu</button>
+            </div>
+        `;
+        document.body.appendChild(modalDiv);
+        document.getElementById('closeModalRetry')?.addEventListener('click', () => {
+            modalDiv.remove();
+            currentState.page = 'topics';
+            render();
+        });
+        document.getElementById('modalBackMain')?.addEventListener('click', () => {
+            modalDiv.remove();
+            currentState.page = 'main';
+            render();
+        });
+    }
+
+    render();
+</script>
+</body>
+</html>
